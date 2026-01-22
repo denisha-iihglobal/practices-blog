@@ -82,3 +82,48 @@
   transform: scale(1.02);
   cursor: pointer;
 }
+
+.storiesContainer{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 30px;
+}
+
+.storiesItems{
+ display: flex;
+  justify-content: center;
+  gap: 60px;
+  width: 1000px;
+}
+
+.storyItem{
+  max-width: 1000px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.storyContent{
+ display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.storyIcon {
+  width: 50px;
+  height: 50px;
+  background-color: #1c1c1c;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px; /* adjust icon size */
+}
