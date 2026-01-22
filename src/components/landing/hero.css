@@ -89,6 +89,7 @@
   align-items: center;
   text-align: center;
   gap: 30px;
+  padding-bottom: 40px;
 }
 
 .storiesItems{
@@ -126,4 +127,45 @@
   justify-content: center;
 
   font-size: 24px; /* adjust icon size */
+}
+
+.storiesHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.VideoClipContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: start;
+  gap: 30px;
+  padding-bottom: 40px;
+}
+
+.videoClipCategories{
+  display: flex;
+  gap: 20px;
+}
+
+.videoClipCategoryItem{
+  display: flex;
+  flex-direction: column;
+   align-items: start;
+  gap: 20px;
+  background-color: #1c1c1c;
+  border-radius: 12px;
+  cursor: pointer;
+  padding-bottom: 20px;
+}
+
+.videoClipCategoryImage{
+  width: 350px;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+.category-title{
+  padding-left: 20px;
 }

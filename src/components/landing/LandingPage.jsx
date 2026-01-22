@@ -1,6 +1,7 @@
 import Hero from "./Hero";
 import Stock from "./Stock"
 import Stories from "./Stories";
+import VideoClip from "./VideoClip";
 
 const LandingPage = () => {
   return (
@@ -8,6 +9,7 @@ const LandingPage = () => {
      <Hero/>
      <Stock/>
      <Stories />
+     <VideoClip />
     </div>
   );
 };

@@ -1,4 +1,3 @@
-import { de } from "zod/v4/locales";
 
 export const StoriesData = [
   {
@@ -24,7 +23,7 @@ export const StoriesData = [
 const Stories = () => {
   return (
     <div className="storiesContainer">
-      <div>
+      <div className="storiesHeader">
         <h1>Turn ideas into stories with high-quality videos</h1>
         <p className="pTagline">
           Whether you’re a marketer, content creator or, designer, Freepik’s
