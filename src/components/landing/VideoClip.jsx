@@ -1,24 +1,45 @@
-import VideoGenerator from "../../../public/images/background.jpg";
-import VideoEditor from "../../../public/images/video-editor.webp";
-import VideoTemplate from "../../../public/images/templates.avif";
-import MotionGraphics from "../../../public/images/motion.webp";
+import video1 from "../../../public/images/video1.jpg";
+import video2 from "../../../public/images/video2.jpg";
+import video3 from "../../../public/images/video3.jpg";
+import video4 from "../../../public/images/video4.jpg";
+import video5 from "../../../public/images/video5.jpg";
+import video6 from "../../../public/images/video6.jpg";
+import video7 from "../../../public/images/video7.jpg";
+import video8 from "../../../public/images/video8.jpg";
 
 export const CategoryList = [
   {
-    name: "Video Template",
-    img: VideoTemplate,
+    name: "Backgrounds and others",
+    img: video1,
+  },
+
+  {
+    name: "Nature",
+    img: video3,
   },
   {
-    name: "Video Generator",
-    img: VideoGenerator,
+    name: "Events",
+    img: video2,
   },
   {
-    name: "Video Editor",
-    img: VideoEditor,
+    name: "Business and technology",
+    img: video4,
   },
   {
-    name: "Motion Graphics",
-    img: MotionGraphics,
+    name: "Travel and places",
+    img: video5,
+  },
+  {
+    name: "People and emotions",
+    img: video6,
+  },
+  {
+    name: "Food and drinks",
+    img: video7,
+  },
+  {
+    name: "Sports and fitness",
+    img: video8,
   },
 ];
 
@@ -32,14 +53,18 @@ const VideoClip = () => {
           video collection will meet your needs
         </p>
       </div>
-       <div className="videoClipCategories">
-            {CategoryList.map((cat, index) => (
-              <div key={index} className="videoClipCategoryItem">
-                <img src={cat.img} alt={cat.name} className="videoClipCategoryImage" />
-                <h4 className="category-title">{cat.name}</h4>
-              </div>
-            ))}
+      <div className="videoClipCategories">
+        {CategoryList.map((cat, index) => (
+          <div key={index} className="videoClipCategoryItem">
+            <img
+              src={cat.img}
+              alt={cat.name}
+              className="videoClipCategoryImage"
+            />
+            <h4 className="category-title">{cat.name}</h4>
           </div>
+        ))}
+      </div>
     </div>
   );
 };
