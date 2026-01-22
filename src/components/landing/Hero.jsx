@@ -4,8 +4,7 @@ import "./hero.css";
 
 const Hero = () => {
   return (
-    <>
-    
+    <div>
     <div className="hero relative mx-auto w-full flex-col items-start mt-20 mb-10 rounded-xl">
       <div>
         <video
@@ -31,7 +30,7 @@ const Hero = () => {
       </div>
     </div>
     <Category/>
-    </>
+    </div>
   );
 };
 

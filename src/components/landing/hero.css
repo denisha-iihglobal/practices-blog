@@ -58,3 +58,27 @@
 .category-item:hover .category-image {
   transform: scale(1.1);
 }
+
+.stockContainer{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stockVideos{
+   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 2fr));
+  gap: 30px;
+}
+.video-object-cover {
+  width: 350px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.video-object-cover:hover {
+  transform: scale(1.02);
+  cursor: pointer;
+}
