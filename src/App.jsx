@@ -5,11 +5,11 @@ import Home from "./components/Home";
 import ProductCard from "./components/Product";
 import CartList from "./components/CartList";
 import Header from "./components/Header";
-import LandingPage from "./components/LandingPage";
+import LandingPage from "./components/landing/LandingPage";
 
 function App() {
   return (
-    <div className="w-2/3 mx-auto">
+    <div className="w-[1536px] mx-auto">
       <BrowserRouter>
       <Header />
         <Routes>
