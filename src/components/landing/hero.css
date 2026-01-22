@@ -48,8 +48,13 @@
 .category-image {
   width: 96px;
   height: 96px;
+  transition: transform 0.5s ease;
 }
 
 .category-item:hover {
-    background-color: #303030;
+  background-color: #303030;
+}
+
+.category-item:hover .category-image {
+  transform: scale(1.1);
 }
