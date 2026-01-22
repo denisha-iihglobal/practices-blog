@@ -315,23 +315,3 @@ button.btn {
     padding: 24px;
   }
 }
-
-.hero {
-  position: relative;
-  height: 320px;
-  margin: 80px auto 40px;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-/* Centered text */
-.hero-content {
-  inset: 0;
-  padding: 16px;
-  gap: 12px;
-}
-
-.hero-content p {
-  font-size: 20px;
-  font-weight: 500;
-}
