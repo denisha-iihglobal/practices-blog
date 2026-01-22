@@ -5,21 +5,23 @@ import Home from "./components/Home";
 import ProductCard from "./components/Product";
 import CartList from "./components/CartList";
 import Header from "./components/Header";
+import LandingPage from "./components/LandingPage";
 
 function App() {
   return (
-    <>
+    <div className="App w-full mx-auto">
       <BrowserRouter>
       <Header />
         <Routes>
-          <Route path="/" element={<SignUp />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/signup" element={<SignUp />} />
           <Route path="/login" element={<Login />} />
           <Route path="/home" element={<Home />} />
           <Route path="/list" element={<ProductCard />} />
           <Route path="/cart" element={<CartList />} />
         </Routes>
       </BrowserRouter>
-    </>
+    </div>
   );
 }
 
