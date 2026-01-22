@@ -9,7 +9,7 @@ import LandingPage from "./components/LandingPage";
 
 function App() {
   return (
-    <div className="App w-full mx-auto">
+    <div className="w-2/3 mx-auto">
       <BrowserRouter>
       <Header />
         <Routes>

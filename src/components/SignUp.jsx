@@ -56,7 +56,7 @@ const SignUp = () => {
       <div className="signUp">
         <form onSubmit={handleSubmit}>
           <div className="inputGroup">
-            <h3>Sign Up Component</h3>
+            <h3>Sign In Component</h3>
             <div>
               <input
                 type="text"
@@ -97,7 +97,7 @@ const SignUp = () => {
             </div>
             <div className="buttonContainer">
               <button type="submit" className="btn">
-                Sign-Up
+                Sign-In
               </button>
             </div>
           </div>
