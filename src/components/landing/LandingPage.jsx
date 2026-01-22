@@ -1,3 +1,4 @@
+import FAQ from "./Feq";
 import Hero from "./Hero";
 import Stock from "./Stock"
 import Stories from "./Stories";
@@ -10,6 +11,7 @@ const LandingPage = () => {
      <Stock/>
      <Stories />
      <VideoClip />
+     <FAQ />
     </div>
   );
 };

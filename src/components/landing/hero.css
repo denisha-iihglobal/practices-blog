@@ -139,7 +139,6 @@
   display: flex;
   flex-direction: column;
   gap: 30px;
-  padding-bottom: 40px;
 }
 
 .videoClipCategories{
@@ -167,4 +166,54 @@
 }
 .category-title{
   padding-left: 20px;
+}
+
+.FAQContainer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.FAQContainer h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.FAQItem {
+  border-bottom: 1px solid #333;
+}
+
+.FAQQuestion {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.FAQIcon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.FAQAnswer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.FAQAnswer.open {
+  max-height: 200px;
+}
+
+.FAQAnswer p {
+  margin: 0 0 20px;
+  color: #bbb;
+  line-height: 1.6;
 }
