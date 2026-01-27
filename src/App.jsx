@@ -6,6 +6,7 @@ import ProductCard from "./components/Product";
 import CartList from "./components/CartList";
 import Header from "./components/Header";
 import LandingPage from "./components/landing/LandingPage";
+import StudentList from "./components/StudentList";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/home" element={<Home />} />
           <Route path="/list" element={<ProductCard />} />
           <Route path="/cart" element={<CartList />} />
+          <Route path="/students" element={<StudentList />} />
         </Routes>
       </BrowserRouter>
     </div>
