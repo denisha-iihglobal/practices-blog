@@ -11,11 +11,10 @@ export default function AddToCard() {
           <a href="/signup">Sign In</a>
         </nav>
       </div>
-
-      {/* <div className="cart" onClick={() => navigate("/cart")}>
-      🛒
-      <span className="cart-count">{cartItem.length}</span>
-    </div> */}
+      <div className="cart" onClick={() => navigate("/cart")}>
+        🛒
+        <span className="cart-count">{cartItem.length}</span>
+      </div>
     </>
   );
 }
