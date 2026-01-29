@@ -1,0 +1,16 @@
+.tab-container {
+    display: flex;
+    padding: 15px;
+}
+
+.tab-title {
+    padding: 10px;
+    border: 1px solid white;
+    cursor: pointer;
+}
+
+.body-data {
+    padding: 15px;
+    border: 1px solid white;
+    height: 300px;
+}
