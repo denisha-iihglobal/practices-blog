@@ -6,11 +6,6 @@ export default function AddToCard() {
   const navigate = useNavigate();
   return (
     <>
-      <div>
-        <nav className="nav">
-          <a href="/signup">Sign In</a>
-        </nav>
-      </div>
       <div className="cart" onClick={() => navigate("/cart")}>
         🛒
         <span className="cart-count">{cartItem.length}</span>

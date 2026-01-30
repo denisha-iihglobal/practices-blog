@@ -3,6 +3,7 @@ import { Routes, Route, Outlet } from "react-router-dom";
 import Login from "./components/Login";
 import SignUp from "./components/SignUp";
 import LandingPage from "./components/landing/LandingPage";
+import PublicHeader from "./components/landing/PublicHeader";
 import Header from "./components/Header";
 
 import Home from "./components/Home";
@@ -17,9 +18,18 @@ const AppRoutes = () => {
   return (
     <Routes>
       {/* PUBLIC ROUTES */}
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<SignUp />} />
+      <Route
+        element={
+          <>
+            <PublicHeader />
+            <Outlet />
+          </>
+        }
+      >
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<SignUp />} />
+      </Route>
 
       {/* PRIVATE ROUTES */}
       <Route element={<ProtectedRoute />}>
