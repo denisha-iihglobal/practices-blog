@@ -6,7 +6,9 @@ export default function Header() {
 
   const handleLogout = () => {
     localStorage.removeItem("isAuth");
-    navigate("/login");
+    if(window.confirm("Are you sure you want to logout?")) {
+      navigate("/login");
+    }
   };
 
   return (
