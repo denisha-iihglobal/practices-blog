@@ -17,19 +17,17 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
+  const navigate = useNavigate();
+
   const handleInput = (e) => {
     const { name, value } = e.target;
-    if (name === "email") {
-      setEmail(value);
-    }
-    if (name === "password") {
-      setPassword(value);
-    }
+    name === "email" ? setEmail(value) : setPassword(value);
     setErrors({ ...errors, [name]: "" });
   };
-  const navigate = useNavigate();
+
   const handleSubmit = (e) => {
     e.preventDefault();
+
     const result = LoginSchema.safeParse({ email, password });
     if (!result.success) {
       const fieldErrors = {};
@@ -39,14 +37,14 @@ const Login = () => {
       setErrors(fieldErrors);
       return;
     }
+
     const storeUser = JSON.parse(localStorage.getItem("user"));
-    if (storeUser.email === email && storeUser.password === password) {
-      alert("Login Successful");
-      e.target.reset();
+
+    if (storeUser?.email === email && storeUser?.password === password) {
+      localStorage.setItem("isAuth", "true"); // 🔐 auth flag
       navigate("/list");
     } else {
-      alert("Invalid Credentials");
-      e.target.reset();
+      alert("Invalid credentials");
     }
   };
   return (

@@ -1,0 +1,45 @@
+import { Routes, Route, Outlet } from "react-router-dom";
+
+import Login from "./components/Login";
+import SignUp from "./components/SignUp";
+import LandingPage from "./components/landing/LandingPage";
+import Header from "./components/Header";
+
+import Home from "./components/Home";
+import ProductCard from "./components/Product";
+import CartList from "./components/CartList";
+import StudentList from "./components/StudentList";
+import Page from "./components/profile";
+
+import ProtectedRoute from "./components/ProtectedRoute";
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      {/* PUBLIC ROUTES */}
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<SignUp />} />
+
+      {/* PRIVATE ROUTES */}
+      <Route element={<ProtectedRoute />}>
+        <Route
+          element={
+            <>
+              <Header />
+              <Outlet />
+            </>
+          }
+        >
+          <Route path="/home" element={<Home />} />
+          <Route path="/list" element={<ProductCard />} />
+          <Route path="/cart" element={<CartList />} />
+          <Route path="/students" element={<StudentList />} />
+          <Route path="/profile" element={<Page />} />
+        </Route>
+      </Route>
+    </Routes>
+  );
+};
+
+export default AppRoutes;
