@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import AddToCard from "./AddtoCard";
 
 export default function Header() {
@@ -6,10 +7,10 @@ export default function Header() {
       <div className="logo">
         MyShop
         <nav className="nav">
-          <a href="/home">Home</a>
-          <a href="/list">Products</a>
-          <a href="profile">Profile</a>
-          <a href="/students">Student List</a>
+          <Link to="/home">Home</Link>
+          <Link to="/list">Products</Link>
+          <Link to="/profile">Profile</Link>
+          <Link to="/students">Student List</Link>
         </nav>
       </div>
 
