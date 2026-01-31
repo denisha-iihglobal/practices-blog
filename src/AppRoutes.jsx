@@ -13,7 +13,8 @@ import StudentList from "./components/StudentList";
 import Page from "./components/profile";
 
 import ProtectedRoute from "./components/ProtectedRoute";
-import CollapsedDemo1 from "./components/pratical-task/collapsed-Demo1";
+import CollapsedDemo1 from "./components/practical-task/collapsed-Demo1";
+import PaginationDemo2 from "./components/practical-task/pagination-Demo2";
 
 const AppRoutes = () => {
   return (
@@ -48,6 +49,7 @@ const AppRoutes = () => {
           <Route path="/students" element={<StudentList />} />
           <Route path="/profile" element={<Page />} />
           <Route path="/collapsed-demo-1" element={<CollapsedDemo1 />} />
+          <Route path="/pagination-demo-2" element={<PaginationDemo2 />} />
         </Route>
       </Route>
     </Routes>

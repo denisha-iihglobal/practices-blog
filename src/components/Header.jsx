@@ -21,6 +21,7 @@ export default function Header() {
           <Link to="/students">Students</Link>
           <Link to="/profile">Profile</Link>
           <Link to="/collapsed-demo-1">Collapsed Demo 1</Link>
+          <Link to="/pagination-demo-2">Pagination Demo 2</Link>
           <button onClick={handleLogout}>Logout</button>
         </nav>
       </div>
