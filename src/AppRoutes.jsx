@@ -13,6 +13,7 @@ import StudentList from "./components/StudentList";
 import Page from "./components/profile";
 
 import ProtectedRoute from "./components/ProtectedRoute";
+import CollapsedDemo1 from "./components/pratical-task/collapsed-Demo1";
 
 const AppRoutes = () => {
   return (
@@ -46,6 +47,7 @@ const AppRoutes = () => {
           <Route path="/cart" element={<CartList />} />
           <Route path="/students" element={<StudentList />} />
           <Route path="/profile" element={<Page />} />
+          <Route path="/collapsed-demo-1" element={<CollapsedDemo1 />} />
         </Route>
       </Route>
     </Routes>
