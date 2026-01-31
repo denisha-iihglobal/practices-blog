@@ -1,6 +1,8 @@
 import axios from "axios";
+import { useState } from "react";
 
 const BillingAddress = ({ data, setData }) => {
+  const [openDialog, setOpenDialog] = useState(false);
   const { address1, address2, zipcode } = data;
   const handleInput = (e) => {
     const { name, value } = e.target;
@@ -38,7 +40,7 @@ const BillingAddress = ({ data, setData }) => {
         "Content-Type": "application/json",
       },
     });
-
+    setOpenDialog(true);
     alert(response.data || "Data successfully saved");
   };
 
@@ -71,9 +73,70 @@ const BillingAddress = ({ data, setData }) => {
             value={zipcode}
             className="input"
           />
-          <button type="submit">Submit</button>
+          <button type="submit" className="btn">Submit</button>
         </form>
       </div>
+      {openDialog && (
+        <>
+          {/* Backdrop */}
+          <div
+            onClick={() => setOpenDialog(false)}
+            style={{
+              position: "fixed",
+              inset: 0,
+              background: "rgba(0,0,0,0.4)",
+              backdropFilter: "blur(4px)",
+              zIndex: 999,
+            }}
+          />
+
+          {/* Modal */}
+          <div
+            style={{
+              position: "fixed",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+              background: "#fff",
+              padding: "20px",
+              borderRadius: "8px",
+              width: "350px",
+              zIndex: 1000,
+              boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
+              color: "black",
+            }}
+          >
+            <h2>Submitted Data</h2>
+
+            <p>
+              <b>Name:</b> {data.name}
+            </p>
+            <p>
+              <b>Email:</b> {data.email}
+            </p>
+            <p>
+              <b>Message:</b> {data.message}
+            </p>
+            <p>
+              <b>Address 1:</b> {data.address1}
+            </p>
+            <p>
+              <b>Address 2:</b> {data.address2}
+            </p>
+            <p>
+              <b>Zipcode:</b> {data.zipcode}
+            </p>
+
+            <button
+              onClick={() => setOpenDialog(false)}
+              style={{ marginTop: "10px" }}
+              className="btn"
+            >
+              Close
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 };
