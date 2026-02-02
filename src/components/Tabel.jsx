@@ -8,7 +8,7 @@ const Table = ({ data }) => {
         <td>{username}</td>
         <td>{email}</td>
         <td>
-          {address.city}, {address.street}, {address.zipcode}
+          {address.address}, {address.city}, {address.postalCode}
         </td>
       </tr>
     </>
