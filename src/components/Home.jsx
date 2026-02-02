@@ -71,7 +71,7 @@ const Home = () => {
       </button>
       <button
         onClick={() =>
-          setFilter([...filter].sort((a, b) => a.name.localeCompare(b.name)))
+          setFilter([...filter].sort((a, b) => a.firstName.localeCompare(b.firstName)))
         }
       >
         Name A-B
@@ -80,12 +80,12 @@ const Home = () => {
         onClick={() =>
           setFilter(
             [...filter].sort((a, b) =>
-              a.name.slice(-1).localeCompare(b.name.slice(-1)),
+              a.firstName.slice(-1).localeCompare(b.firstName.slice(-1)),
             ),
           )
         }
       >
-        name last latter wise sorting A - B
+        firstName last latter wise sorting A - B
       </button>
       <div>
         <table border={1} cellPadding={10} cellSpacing={0}>
