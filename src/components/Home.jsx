@@ -1,6 +1,7 @@
 import axios from "axios";
-import { useEffect, useState } from "react";
-import Table from "./Tabel";
+import { lazy, Suspense, useEffect, useState } from "react";
+
+const Table = lazy(() => import("./Tabel"));
 
 const Home = () => {
   const [data, setData] = useState([]);
@@ -71,7 +72,9 @@ const Home = () => {
       </button>
       <button
         onClick={() =>
-          setFilter([...filter].sort((a, b) => a.firstName.localeCompare(b.firstName)))
+          setFilter(
+            [...filter].sort((a, b) => a.firstName.localeCompare(b.firstName)),
+          )
         }
       >
         Name A-B
@@ -98,9 +101,17 @@ const Home = () => {
             </tr>
           </thead>
           <tbody>
-            {currentData.map((item) => (
-              <Table key={item.id} data={item} />
-            ))}
+            <Suspense
+              fallback={
+                <tr>
+                  <td colSpan={4}>Loading rows...</td>
+                </tr>
+              }
+            >
+              {currentData.map((item) => (
+                <Table key={item.id} data={item} />
+              ))}
+            </Suspense>
           </tbody>
         </table>
       </div>
@@ -110,8 +121,12 @@ const Home = () => {
           <option value={20}>Show 20</option>
           <option value={30}>Show 30</option>
         </select>
-        <button onClick={handlePrev} disabled={currentPage === 1}>Prev</button>
-        <button onClick={handleNext} disabled={currentPage === totalPages}>Next</button>
+        <button onClick={handlePrev} disabled={currentPage === 1}>
+          Prev
+        </button>
+        <button onClick={handleNext} disabled={currentPage === totalPages}>
+          Next
+        </button>
       </div>
     </>
   );
