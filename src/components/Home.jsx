@@ -1,7 +1,15 @@
 import axios from "axios";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
 const Table = lazy(() => import("./Tabel"));
+
+const debounce = (fn, delay) => {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+};
 
 const Home = () => {
   const [data, setData] = useState([]);
@@ -20,16 +28,27 @@ const Home = () => {
     fetchData();
   }, []);
 
+  const debouncedSearch = useRef(
+    debounce((value) => {
+      setSearch(value);
+    }, 400),
+  ).current;
+
   const handleSearch = (e) => {
-    const value = e.target.value;
-    setSearch(value);
-    const filterData = data.filter(
-      (item) =>
-        item.firstName.toLowerCase().includes(value) ||
-        item.email.toLowerCase().includes(value),
-    );
-    setFilter(filterData);
+    debouncedSearch(e.target.value);
   };
+
+  useEffect(() => {
+    const filtered = data.filter(
+      (item) =>
+        item.firstName.toLowerCase().includes(search.toLowerCase()) ||
+        item.email.toLowerCase().includes(search.toLowerCase()),
+    );
+
+    setFilter(filtered);
+    setCurrentPage(1);
+  }, [search, data]);
+
   const totalPages = Math.ceil(filter.length) / rowPerPage;
   const startIndex = (currentPage - 1) * rowPerPage;
   const endIndex = startIndex + rowPerPage;
@@ -55,11 +74,7 @@ const Home = () => {
     <>
       <h1>Welcome to the Home Page</h1>
 
-      <input
-        placeholder="Search by name and email"
-        value={search}
-        onChange={handleSearch}
-      />
+      <input placeholder="Search by name and email" onChange={handleSearch} />
       <button
         onClick={() => setFilter([...filter].sort((a, b) => a.id - b.id))}
       >
