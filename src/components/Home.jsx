@@ -92,7 +92,6 @@ const Home = () => {
           <thead>
             <tr>
               <th>Id</th>
-              <th>Name</th>
               <th>Username</th>
               <th>Email</th>
               <th>Address</th>
